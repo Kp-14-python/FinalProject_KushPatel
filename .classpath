@@ -1,0 +1,9 @@
+<classpath>
+ <classpathentry kind="src" path="src"/>
+ <classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-25"/>
+ <classpathentry kind="lib" path="lib/javafx/lib/javafx.base.jar"><attributes><attribute name="module" value="true"/></attributes></classpathentry>
+ <classpathentry kind="lib" path="lib/javafx/lib/javafx.graphics.jar"><attributes><attribute name="module" value="true"/></attributes></classpathentry>
+ <classpathentry kind="lib" path="lib/javafx/lib/javafx.controls.jar"><attributes><attribute name="module" value="true"/></attributes></classpathentry>
+ <classpathentry kind="lib" path="lib/mysql.jar"/>
+ <classpathentry kind="output" path="bin"/>
+</classpath>
