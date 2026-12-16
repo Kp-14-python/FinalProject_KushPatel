@@ -127,6 +127,22 @@ public class BookingApp extends Application {
     }
 
     private <T> void submit(Callable<T> operation, Consumer<T> onSuccess) {
+        if (BookingStore.password == null) {
+            Dialog<ButtonType> login = new Dialog<>();
+            login.initOwner(form.getScene().getWindow());
+            login.setTitle("Connect to local MySQL");
+            TextField user = new TextField(BookingStore.user);
+            PasswordField password = new PasswordField();
+            login.getDialogPane().setContent(new VBox(8, new Label("MySQL username"), user,
+                    new Label("Password for this session"), password));
+            login.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+            if (login.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+                status.setText("Connection cancelled.");
+                return;
+            }
+            BookingStore.user = user.getText().strip();
+            BookingStore.password = password.getText();
+        }
         busy(true);
         status.setText("Working...");
         DatabaseTask<T> task = new DatabaseTask<>(operation, result -> {
@@ -139,6 +155,7 @@ public class BookingApp extends Application {
             }
         }, error -> {
             busy(false);
+            BookingStore.password = null;
             status.setText(error);
         });
         new Thread(task, "booking-database").start();
@@ -148,3 +165,4 @@ public class BookingApp extends Application {
         launch(args);
     }
 }
+

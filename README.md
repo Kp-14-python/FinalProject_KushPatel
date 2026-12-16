@@ -9,7 +9,7 @@ A service advisor can save an appointment and reload all bookings in chronologic
 1. Start MySQL Server 8 on the local computer. On Windows, open Services and start the installed MySQL service if it is stopped.
 2. In MySQL Workbench, connect as a user with database creation privileges. Open [schema.sql](schema.sql) and execute the entire script. It creates vehicle_service_db and service_booking without deleting existing records.
 3. In Workbench under Users and Privileges, create a local application account or use an existing one. Grant SELECT and INSERT on vehicle_service_db. Keep its password private.
-4. Set BOOKING_USER and BOOKING_PASSWORD as local environment variables before starting Eclipse. On Windows, search for “Edit environment variables for your account” and add both under User variables. Set BOOKING_PORT only if the server uses a port other than 3306. Restart Eclipse to load changes. Never add credentials to source or shared launch files.
+4. Click View Bookings and enter your local MySQL username and password in the prompt. The app keeps them in memory for this session. Optional environment variables are BOOKING_USER, BOOKING_PASSWORD and BOOKING_PORT (default 3306). Keep credentials out of Git.
 
 ## Configure Eclipse manually
 

@@ -5,12 +5,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class BookingStore {
+    static String user = System.getenv().getOrDefault("BOOKING_USER", "root");
+    static String password = System.getenv("BOOKING_PASSWORD");
+
     private static Connection connect() throws SQLException {
         String port = System.getenv().getOrDefault("BOOKING_PORT", "3306");
         String url = "jdbc:mysql://127.0.0.1:" + port
                 + "/vehicle_service_db?connectTimeout=5000&socketTimeout=10000";
-        return DriverManager.getConnection(url, System.getenv("BOOKING_USER"),
-                System.getenv("BOOKING_PASSWORD"));
+        return DriverManager.getConnection(url, user, password);
     }
 
     static void insert(Booking b) throws SQLException {
@@ -51,3 +53,4 @@ final class BookingStore {
         return rows;
     }
 }
+
