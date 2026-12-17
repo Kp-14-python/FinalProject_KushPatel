@@ -111,7 +111,14 @@ public class BookingApp extends Application {
                 service.setValue(null);
                 date.setValue(null);
                 time.setValue(null);
-                status.setText("Booked for " + saved.name() + ". Click View Bookings to refresh.");
+                String message = "Your service has been booked successfully!";
+                status.setText(message + " Click View Bookings to refresh.");
+                Alert confirmation = new Alert(Alert.AlertType.INFORMATION);
+                confirmation.initOwner(form.getScene().getWindow());
+                confirmation.setTitle("Booking confirmed");
+                confirmation.setHeaderText(message);
+                confirmation.setContentText(saved.service() + " on " + saved.date() + " at " + saved.time());
+                confirmation.show();
             });
         } catch (IllegalArgumentException ex) {
             status.setText(ex.getMessage());
